@@ -1,0 +1,17 @@
+[
+  {"id":"sdtab","type":"tab","label":"Servo directo"},
+  {"id":"sdut","type":"ui_tab","name":"Servo directo","icon":"dashboard","order":3},
+  {"id":"sdug","type":"ui_group","name":"Servos","tab":"sdut","order":1,"disp":true,"width":"6","collapse":false},
+  {"id":"sp","type":"serial-port","serialport":"/dev/ttyUSB1","serialbaud":"115200","databits":"8","parity":"none","stopbits":"1","waitfor":"","dtr":"none","rts":"none","cts":"none","dsr":"none","newline":"\\n","bin":"false","out":"char","addchar":"\\n","responsetimeout":"10000"},
+  {"id":"sl9","type":"ui_slider","z":"sdtab","name":"","label":"Pan (pin 9)","tooltip":"","group":"sdug","order":1,"width":"6","height":"1","passthru":false,"outs":"all","topic":"","topicType":"str","min":0,"max":180,"step":1,"x":120,"y":60,"wires":[["f9"]]},
+  {"id":"f9","type":"function","z":"sdtab","name":"M 9","func":"msg.payload = 'M 9 ' + Math.round(msg.payload);\nreturn msg;","outputs":1,"x":300,"y":60,"wires":[["sdout","sddbg"]]},
+  {"id":"sl10","type":"ui_slider","z":"sdtab","name":"","label":"Tilt (pin 10)","tooltip":"","group":"sdug","order":2,"width":"6","height":"1","passthru":false,"outs":"all","topic":"","topicType":"str","min":0,"max":180,"step":1,"x":120,"y":120,"wires":[["f10"]]},
+  {"id":"f10","type":"function","z":"sdtab","name":"M 10","func":"msg.payload = 'M 10 ' + Math.round(msg.payload);\nreturn msg;","outputs":1,"x":300,"y":120,"wires":[["sdout","sddbg"]]},
+  {"id":"b0","type":"ui_button","z":"sdtab","name":"","group":"sdug","order":3,"width":"2","height":"1","label":"0°","tooltip":"","color":"","bgcolor":"","className":"","icon":"","payload":"M 9 0","payloadType":"str","topic":"","topicType":"str","x":110,"y":200,"wires":[["sdout","sddbg"]]},
+  {"id":"b1","type":"ui_button","z":"sdtab","name":"","group":"sdug","order":4,"width":"2","height":"1","label":"90°","tooltip":"","color":"","bgcolor":"","className":"","icon":"","payload":"M 9 90","payloadType":"str","topic":"","topicType":"str","x":110,"y":250,"wires":[["sdout","sddbg"]]},
+  {"id":"b2","type":"ui_button","z":"sdtab","name":"","group":"sdug","order":5,"width":"2","height":"1","label":"180°","tooltip":"","color":"","bgcolor":"","className":"","icon":"","payload":"M 9 180","payloadType":"str","topic":"","topicType":"str","x":110,"y":300,"wires":[["sdout","sddbg"]]},
+  {"id":"i0","type":"inject","z":"sdtab","name":"Prueba 60","props":[{"p":"payload"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"M 9 60","payloadType":"str","x":110,"y":350,"wires":[["sdout","sddbg"]]},
+  {"id":"i1","type":"inject","z":"sdtab","name":"Prueba 120","props":[{"p":"payload"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"M 9 120","payloadType":"str","x":110,"y":400,"wires":[["sdout","sddbg"]]},
+  {"id":"sdout","type":"serial out","z":"sdtab","name":"Arduino","serial":"sp","x":520,"y":200,"wires":[]},
+  {"id":"sddbg","type":"debug","z":"sdtab","name":"enviado","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"payload","targetType":"msg","x":520,"y":280,"wires":[]}
+]
