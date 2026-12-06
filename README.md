@@ -131,6 +131,4 @@ node-red-start
 - Botón de parada de emergencia en el dashboard
 - Ruta serie fija con `/dev/serial/by-id/`
 
-## Licencia
 
-Elige una licencia (por ejemplo MIT) y añade un archivo `LICENSE` antes de publicar.
