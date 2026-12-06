@@ -7,7 +7,7 @@ import sys
 import time
 import serial
 
-PUERTO = "/dev/ttyUSB1"   # ajusta: ls /dev/ttyUSB* /dev/ttyACM*
+PUERTO = "/dev/ttyUSB1"  
 BAUDIOS = 115200
 PIN = 9
 
